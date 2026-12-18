@@ -1,0 +1,70 @@
+{% extends "usuarios/base.html" %}
+
+{% block titulo %}Inicio | Picking Inteligente{% endblock %}
+
+{% block contenido %}
+
+<h1 class="fw-bold">Panel principal</h1>
+
+<p class="text-secondary">
+    Bienvenido, {{ user.first_name|default:user.username }}.
+</p>
+
+<div class="card p-4 mt-4 mb-4">
+    <h5>Mi cuenta</h5>
+
+    <p class="mb-1">Usuario: {{ user.username }}</p>
+    <p class="mb-1">Rol: {{ user.get_rol_display }}</p>
+    <p class="mb-0">Correo: {{ user.email|default:"No registrado" }}</p>
+</div>
+
+{% if user.rol == "ADMIN" or user.is_superuser %}
+
+<div class="card p-4">
+
+    <h4>Administración del sistema</h4>
+
+    <p class="text-secondary">
+        Gestiona los usuarios y permisos de la plataforma.
+    </p>
+
+    <div class="d-flex flex-wrap gap-2">
+
+        {% if user.is_staff %}
+        <a href="{% url 'admin:index' %}"
+           class="btn btn-primary">
+            Gestionar usuarios
+        </a>
+        {% endif %}
+
+        <a href="{% url 'swagger-ui' %}"
+           class="btn btn-outline-secondary">
+            Documentación API
+        </a>
+    </div>
+
+</div>
+
+{% elif user.rol == "SUPERVISOR" %}
+
+<div class="card p-4">
+    <h4>Supervisor de almacén</h4>
+    <p class="text-secondary">
+        Responsable de la gestión de pedidos y asignación de tareas.
+    </p>
+    <p class="mb-0">Módulos operativos en desarrollo.</p>
+</div>
+
+{% elif user.rol == "OPERARIO" %}
+
+<div class="card p-4">
+    <h4>Operaciones de picking</h4>
+    <p class="text-secondary">
+        Consulta y ejecuta las tareas de preparación asignadas.
+    </p>
+    <p class="mb-0">Módulo de tareas en desarrollo.</p>
+</div>
+
+{% endif %}
+
+{% endblock %}
