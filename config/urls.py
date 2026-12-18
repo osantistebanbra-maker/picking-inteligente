@@ -1,5 +1,6 @@
+
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
@@ -20,7 +21,7 @@ from django.contrib.auth.views import LoginView, LogoutView
 from usuarios.views import inicio
 
 urlpatterns = [
-    
+
     path("", inicio, name="inicio"),
 
     path("login/", LoginView.as_view(
@@ -32,6 +33,8 @@ urlpatterns = [
          name="cerrar_sesion"),
 
     path("admin/", admin.site.urls),
+
+    path("almacen/", include("almacen.urls")),
 
     path("api/token/", TokenObtainPairView.as_view()),
     path("api/token/refresh/", TokenRefreshView.as_view()),

@@ -1,3 +1,4 @@
+
 {% extends "usuarios/base.html" %}
 
 {% block titulo %}Inicio | Picking Inteligente{% endblock %}
@@ -10,9 +11,9 @@
     Bienvenido, {{ user.first_name|default:user.username }}.
 </p>
 
+<!-- INFORMACIÓN DE LA CUENTA -->
 <div class="card p-4 mt-4 mb-4">
     <h5>Mi cuenta</h5>
-
     <p class="mb-1">Usuario: {{ user.username }}</p>
     <p class="mb-1">Rol: {{ user.get_rol_display }}</p>
     <p class="mb-0">Correo: {{ user.email|default:"No registrado" }}</p>
@@ -20,8 +21,8 @@
 
 {% if user.rol == "ADMIN" or user.is_superuser %}
 
-<div class="card p-4">
-
+<!-- ADMINISTRACIÓN -->
+<div class="card p-4 mb-4">
     <h4>Administración del sistema</h4>
 
     <p class="text-secondary">
@@ -29,37 +30,87 @@
     </p>
 
     <div class="d-flex flex-wrap gap-2">
-
         {% if user.is_staff %}
-        <a href="{% url 'admin:index' %}"
-           class="btn btn-primary">
+        <a href="{% url 'admin:index' %}" class="btn btn-primary">
             Gestionar usuarios
         </a>
         {% endif %}
 
-        <a href="{% url 'swagger-ui' %}"
-           class="btn btn-outline-secondary">
+        <a href="{% url 'swagger-ui' %}" class="btn btn-outline-secondary">
             Documentación API
         </a>
     </div>
-
 </div>
 
-{% elif user.rol == "SUPERVISOR" %}
+{% endif %}
 
-<div class="card p-4">
-    <h4>Supervisor de almacén</h4>
+{% if user.rol == "ADMIN" or user.rol == "SUPERVISOR" or user.is_superuser %}
+
+<!-- GESTIÓN DE ALMACÉN -->
+<div class="card p-4 mb-4">
+    <h4>Gestión de almacén</h4>
+
     <p class="text-secondary">
+        Administra los almacenes, ubicaciones, productos y existencias.
+        También puedes consultar el mapa visual del almacén.
+    </p>
+
+    <div class="row g-3 mt-2">
+
+        <div class="col-md-4">
+            <a href="{% url 'listar_almacenes' %}"
+               class="btn btn-primary w-100 py-3">
+                Gestionar almacenes
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{% url 'listar_ubicaciones' %}"
+               class="btn btn-primary w-100 py-3">
+                Gestionar ubicaciones
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{% url 'listar_productos' %}"
+               class="btn btn-primary w-100 py-3">
+                Gestionar productos
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{% url 'listar_existencias' %}"
+               class="btn btn-outline-primary w-100 py-3">
+                Gestionar existencias
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{% url 'mapa_almacen' %}"
+               class="btn btn-outline-primary w-100 py-3">
+                Ver mapa del almacén
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endif %}
+
+{% if user.rol == "SUPERVISOR" %}
+
+<div class="card p-4 mb-4">
+    <h4>Supervisor de almacén</h4>
+    <p class="text-secondary mb-0">
         Responsable de la gestión de pedidos y asignación de tareas.
     </p>
-    <p class="mb-0">Módulos operativos en desarrollo.</p>
 </div>
 
 {% elif user.rol == "OPERARIO" %}
 
-<div class="card p-4">
+<div class="card p-4 mb-4">
     <h4>Operaciones de picking</h4>
-    <p class="text-secondary">
+    <p class="text-secondary mb-0">
         Consulta y ejecuta las tareas de preparación asignadas.
     </p>
     <p class="mb-0">Módulo de tareas en desarrollo.</p>
