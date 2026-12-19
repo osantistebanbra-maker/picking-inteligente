@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de existencias</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Gestión de existencias</h2>
+
+        <div class="d-flex gap-2">
+            <a href="{% url 'inicio' %}" class="btn btn-secondary">
+                Volver al inicio
+            </a>
+
+            <a href="{% url 'registrar_existencia' %}" class="btn btn-primary">
+                + Registrar existencia
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>SKU</th>
+                        <th>Producto</th>
+                        <th>Ubicación</th>
+                        <th>Cantidad</th>
+                        <th>Lote</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for existencia in existencias %}
+                    <tr>
+                        <td>{{ existencia.producto.sku }}</td>
+                        <td>{{ existencia.producto.descripcion }}</td>
+                        <td>{{ existencia.ubicacion.codigo_ubicacion }}</td>
+                        <td>{{ existencia.cantidad }}</td>
+                        <td>{{ existencia.lote }}</td>
+                        <td>
+                            <a href="{% url 'editar_existencia' existencia.id %}"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'eliminar_existencia' existencia.id %}"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('¿Deseas eliminar esta existencia?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No hay existencias registradas.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
